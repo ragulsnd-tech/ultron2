@@ -1636,8 +1636,5 @@ export default function ChatPage() {
                 type="button"
                 style={s.configBtnRow}
                 onClick={() => set}
-                 >
-                  </button> 
-                
-                
-                 
+              >
+            </button> 
