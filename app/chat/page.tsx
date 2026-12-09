@@ -1647,3 +1647,10 @@ export default function ChatPage() {
                   {voiceOn ? "Male · ON" : "Muted"}
                 </span>
               </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </>
+  );
+}
