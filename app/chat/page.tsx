@@ -1504,8 +1504,7 @@ export default function ChatPage() {
         .jarvis-ring-spin { animation: jarvisSpinSlow 24s linear infinite; will-change: transform; }
         .jarvis-ring-pulse { animation: jarvisPulse 3.6s ease-in-out infinite; will-change: transform, opacity; }
       `}</style>
-
-      {/* --------------------------- TOP HUD BAR --------------------------- */}
+      
       <header style={s.topBar}>
         <div style={s.topLeft}>
           {isCompact && (
@@ -1651,5 +1650,6 @@ export default function ChatPage() {
           </div>
         </aside>
       </div>
+    </div>
   );
 }
