@@ -1635,6 +1635,15 @@ export default function ChatPage() {
               <button
                 type="button"
                 style={s.configBtnRow}
-                onClick={() => set}
+                onClick={() => setVoiceOn((v) => !v)}
               >
-            </button> 
+                <span style={s.configKey}>Voice Output</span>
+                <span
+                  style={{
+                    ...s.configValCyan,
+                    color: voiceOn ? "#26dfff" : "#6c829e",
+                  }}
+                >
+                  {voiceOn ? "Male · ON" : "Muted"}
+                </span>
+              </button>
