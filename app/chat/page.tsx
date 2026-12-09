@@ -1651,6 +1651,5 @@ export default function ChatPage() {
           </div>
         </aside>
       </div>
-    </>
   );
 }
