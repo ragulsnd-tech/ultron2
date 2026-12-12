@@ -1257,7 +1257,12 @@ export default function ChatPage() {
   /* Viewport listener */
   useEffect(() => {
     setGreeting(getTimeGreeting());
-    const updateViewport = () => setIsCompact(window.innerWidth <= 1040);
+    const updateViewport = () => {
+  setIsCompact(
+    window.innerWidth <= 1040 ||
+    window.innerHeight <= 600
+  );
+};
     updateViewport();
     window.addEventListener("resize", updateViewport);
     return () => window.removeEventListener("resize", updateViewport);
@@ -1981,31 +1986,6 @@ export default function ChatPage() {
               >
                 <span style={s.configKey}>Language</span>
                 <span style={s.configValCyan}>{voiceLang}</span>
-              </button>
-
-              <button
-                type="button"
-                style={s.configBtnRow}
-                onClick={() => setVoiceOn((v) => !v)}
-              >
-                <span style={s.configKey}>Voice Output</span>
-                <span
-                  style={{
-                    ...s.configValCyan,
-                    color: voiceOn ? "#26dfff" : "#6c829e",
-                  }}
-                >
-                  {voiceOn ? "Male · ON" : "Muted"}
-                </span>
-              </button>
-
-              <button
-                type="button"
-                style={s.configBtnRow}
-                onClick={cycleSpeechRate}
-              >
-                <span style={s.configKey}>Speech Speed</span>
-                <span style={s.configValCyan}>{speechRate}x</span>
               </button>
 
               <button
