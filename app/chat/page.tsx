@@ -2016,6 +2016,289 @@ export default function ChatPage() {
             </div>
           </div>
         </aside>
+     {/* MAIN CHAT PANEL */}
+        <main
+          style={{
+            minWidth: 0,
+            minHeight: 0,
+            display: "flex",
+            flexDirection: "column",
+            background: "#091827",
+            border: "1px solid #1b3850",
+            borderRadius: 14,
+            overflow: "hidden",
+            gridColumn: isCompact ? "1 / -1" : "auto",
+          }}
+        >
+          <div
+            style={{
+              padding: "14px 16px",
+              borderBottom: "1px solid #1b3850",
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              gap: 8,
+            }}
+          >
+            <div>
+              <div style={{ color: "#26dfff", fontWeight: 800 }}>
+                ULTRON AI CHAT
+              </div>
+              <div style={{ color: "#7896b2", fontSize: 11 }}>
+                {status}
+              </div>
+            </div>
+
+            <button
+              type="button"
+              style={s.mobileNavBtn}
+              onClick={clearCurrentChat}
+              title="Clear conversation"
+            >
+              ↻
+            </button>
+          </div>
+
+          {isFreshWelcome && (
+            <div
+              style={{
+                padding: "18px 12px",
+                textAlign: "center",
+                borderBottom: "1px solid #183047",
+              }}
+            >
+              <div
+                style={{
+                  color: "#26dfff",
+                  fontSize: 23,
+                  fontWeight: 800,
+                }}
+              >
+                {greeting}
+              </div>
+              <div
+                style={{
+                  color: "#7896b2",
+                  fontSize: 12,
+                  marginTop: 6,
+                }}
+              >
+                I'm ULTRON. How can I help you?
+              </div>
+            </div>
+          )}
+
+          <div
+            className="jarvis-scroll"
+            style={{
+              flex: 1,
+              minHeight: 0,
+              overflowY: "auto",
+              padding: "12px 14px",
+            }}
+          >
+            {messages.map((message) => (
+              <MessageBubble
+                key={message.id}
+                message={message}
+                onSpeak={speak}
+              />
+            ))}
+
+            {loading && (
+              <div
+                style={{
+                  color: "#26dfff",
+                  padding: 12,
+                  fontSize: 13,
+                }}
+              >
+                ULTRON is thinking...
+              </div>
+            )}
+
+            <div ref={bottomRef} />
+          </div>
+
+          <ChatComposer
+            loading={loading}
+            listening={listening}
+            voiceMode={voiceMode}
+            onSend={sendMessage}
+            onStop={stopGeneration}
+            onMic={startListening}
+            onToggleVoiceMode={toggleVoiceMode}
+          />
+        </main>
+
+        {/* RIGHT SIDEBAR */}
+        <aside
+          className="jarvis-scroll"
+          style={{
+            ...s.sidePanel,
+            ...(isCompact
+              ? {
+                  display: mobilePanel === "right" ? "flex" : "none",
+                  position: "fixed",
+                  top: 58,
+                  bottom: 0,
+                  right: 0,
+                  zIndex: 40,
+                  width: "min(280px, 85vw)",
+                  padding: 10,
+                  background: "#07111f",
+                  borderLeft: "1px solid #19334b",
+                }
+              : {}),
+          }}
+        >
+          <div style={s.panelCard}>
+            <div style={s.greetingHeader}>
+              <div style={s.sectionLabel}>CHAT HISTORY</div>
+
+              {isCompact && (
+                <button
+                  type="button"
+                  style={s.closeDrawerBtn}
+                  onClick={() => setMobilePanel("none")}
+                >
+                  ×
+                </button>
+              )}
+            </div>
+
+            <button
+              type="button"
+              onClick={newChat}
+              style={{
+                width: "100%",
+                padding: 11,
+                background: "#123c50",
+                border: "1px solid #26dfff",
+                borderRadius: 9,
+                color: "#26dfff",
+                fontWeight: 700,
+                cursor: "pointer",
+                marginBottom: 12,
+              }}
+            >
+              + New Chat
+            </button>
+
+            {sessions.map((chat) => (
+              <SessionRow
+                key={chat.id}
+                chat={chat}
+                isActive={chat.id === activeId}
+                onSelect={selectChat}
+                onDelete={deleteChat}
+              />
+            ))}
+
+            <button
+              type="button"
+              onClick={exportCurrentChat}
+              style={{
+                ...s.configBtnRow,
+                color: "#26dfff",
+                marginTop: 10,
+              }}
+            >
+              Export Chat ↓
+            </button>
+          </div>
+
+          <div style={s.panelCard}>
+            <div style={s.sectionLabel}>SCHEDULE & REMINDERS</div>
+
+            <form onSubmit={addScheduleItem}>
+              <input
+                value={newTaskTitle}
+                onChange={(e) => setNewTaskTitle(e.target.value)}
+                placeholder="Add a task..."
+                style={{
+                  width: "100%",
+                  boxSizing: "border-box",
+                  padding: 11,
+                  background: "#081523",
+                  border: "1px solid #31536b",
+                  borderRadius: 8,
+                  color: "#e2f4ff",
+                  outline: "none",
+                  marginBottom: 8,
+                }}
+              />
+
+              <button
+                type="submit"
+                style={{
+                  width: "100%",
+                  padding: 10,
+                  background: "#087eaa",
+                  border: "1px solid #26dfff",
+                  borderRadius: 8,
+                  color: "#fff",
+                  cursor: "pointer",
+                }}
+              >
+                + Add Reminder
+              </button>
+            </form>
+
+            <div style={{ marginTop: 12 }}>
+              {schedule.length === 0 ? (
+                <div style={{ color: "#7896b2", fontSize: 12 }}>
+                  No reminders yet.
+                </div>
+              ) : (
+                schedule.map((item) => (
+                  <div
+                    key={item.id}
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 7,
+                      padding: "9px 0",
+                      borderBottom: "1px solid #183047",
+                    }}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={Boolean(item.done)}
+                      onChange={() => toggleScheduleDone(item.id)}
+                    />
+
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div
+                        style={{
+                          color: item.done ? "#7896b2" : "#d9eaff",
+                          textDecoration: item.done
+                            ? "line-through"
+                            : "none",
+                          fontSize: 12,
+                          overflowWrap: "anywhere",
+                        }}
+                      >
+                        {item.title}
+                      </div>
+                      <div style={{ color: "#7896b2", fontSize: 10 }}>
+                        {item.kind} · {item.time}
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => removeScheduleItem(item.id)}
+                      style={s.deleteButton}
+                    >
+                      ×
+                    </button>
+                  </div>
+                ))
+              )}
+            </div>
+          </div>
+        </aside>
       </div>
     </div>
   );
