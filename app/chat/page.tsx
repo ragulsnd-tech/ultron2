@@ -1876,9 +1876,40 @@ export default function ChatPage() {
         .jarvis-scroll::-webkit-scrollbar-thumb { background: #1c324a; border-radius: 99px; }
         .jarvis-ring-spin { animation: jarvisSpinSlow 24s linear infinite; will-change: transform; }
         .jarvis-ring-pulse { animation: jarvisPulse 3.6s ease-in-out infinite; will-change: transform, opacity; }
-      `}</style>
+        `}
+         @media (max-width: 600px) {
+  .jarvis-topbar {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    gap: 8px !important;
+    padding: 8px 10px !important;
+  }
+
+  .jarvis-topbar > div:first-child {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .jarvis-topbar > div:last-child {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .jarvis-topbar > .jarvis-clock {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    white-space: nowrap;
+    text-align: center;
+  }
+
+  .jarvis-clock span {
+    white-space: nowrap;
+  }
+        }
+      </style>
       
-      <header style={s.topBar}>
+      <header className="jarvis-topbar" style={s.topBar}>
         <div style={s.topLeft}>
           {isCompact && (
             <button
