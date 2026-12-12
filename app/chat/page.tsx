@@ -348,7 +348,8 @@ function selectPreferredVoice(
 
 const s: Record<string, CSSProperties> = {
   hudShell: {
-    minHeight: "100vh",
+    height: "100dvh",
+    minHeight: 0,
     width: "100%",
     background: "#07111f",
     color: "#d9eaff",
