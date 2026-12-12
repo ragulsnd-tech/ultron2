@@ -1918,7 +1918,16 @@ export default function ChatPage() {
       </header>
 
       
-      <div style={s.bodyGrid}>
+      <div
+  style={{
+    ...s.bodyGrid,
+    gridTemplateColumns: isCompact
+      ? "minmax(0, 1fr)"
+      : "280px minmax(0, 1fr) 280px",
+    width: "100%",
+    boxSizing: "border-box",
+  }}
+>
         
         <aside
           className="jarvis-scroll"
