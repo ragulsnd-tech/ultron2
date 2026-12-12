@@ -1915,9 +1915,9 @@ export default function ChatPage() {
         </div>
       </header>
 
-      {/* --------------------------- 3-PANEL BODY -------------------------- */}
+      
       <div style={s.bodyGrid}>
-        {/* LEFT PANEL: Greeting, Telemetry & AI Config */}
+        
         <aside
           className="jarvis-scroll"
           style={{
