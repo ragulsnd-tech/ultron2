@@ -1985,6 +1985,20 @@ export default function ChatPage() {
     boxSizing: "border-box",
   }}
 >
+                {isCompact && mobilePanel !== "none" && (
+          <div
+            onClick={() => setMobilePanel("none")}
+            style={{
+              position: "fixed",
+              top: 58,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              background: "rgba(0,0,0,0.45)",
+              zIndex: 39,
+            }}
+          />
+        )}
         
         <aside
           className="jarvis-scroll"
