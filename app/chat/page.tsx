@@ -2023,15 +2023,6 @@ export default function ChatPage() {
                 <div style={s.greetingTitle}>{greeting}</div>
                 <div style={s.greetingSub}>Welcome! How can I help you today?</div>
               </div>
-              {isCompact && (
-                <button
-                  type="button"
-                  style={s.closeDrawerBtn}
-                  onClick={() => setMobilePanel("none")}
-                >
-                  ×
-                </button>
-              )}
             </div>
 
             <SystemTelemetry />
